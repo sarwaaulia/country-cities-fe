@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const api = axios.create({
+const Api = axios.create({
     baseURL: 'https://countriesnow.space/api/v0.1',
     timeout: 10000,
     headers: {
@@ -9,33 +9,47 @@ const api = axios.create({
 });
 
 const capitalApi = {
-    // fetch all countries and their capital
+    // ------------- capital --------------------
     getCountriesAndCapital() {
-        return api.get('/countries/capital')
+        return Api.get('/countries/capital')
     },
 
     // fetch single country and capital
     getSingleCountryAndCapital() {
-        return api.post('caountries/capital')
+        return Api.post('/countries/capital')
     },
 
     //* ------------ population ------------------
 
-    // get cities and population data
-    getCitiesAndPopulations() {
-        return api.get('/countries/population/cities')
+    filterCitiesAndPopulations() {
+        return Api.post('/countries/population/cities/filter')
     },
 
-    // fetch all countries and repective population
-    getCountriesPopulation() {
-        return api.get('/countries/population')
+    singleCitiesAndPopulation() {
+        return Api.post('/countries/population/cities')
     },
 
-    // fetch single country and its population data
-    getSingleCountriesAndPopulation() {
-        return api.post('/countries/population')
+    filterCountriesAndPopulation() {
+        return Api.post('/countries/population/filter')
     },
-    
+
+    getSingleCitiesAndPopulation() {
+        return Api.post('/countries/population/cities')
+    },
+
+    // ------------ cities ------------------
+
+    countriesAndCities() {
+        return Api.get('/countries')
+    },
+
+    citiesAndSpecifiedCountry() {
+        return Api.post('/countries/cities')
+    },
+
+    citiesInAState() {
+        return Api.post('/countries/state/cities')
+    },
 }
 
-export default api;
+export default capitalApi;
