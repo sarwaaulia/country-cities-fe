@@ -8,7 +8,7 @@ const countries = ref([])
 const fetchCountries = async () => {
     try {
         const response = await capitalApi.getCountriesAndCapital()
-        countries.value = response
+        countries.value = response.data.data
     } catch (error) {
         console.log(error)
     } finally {
@@ -31,7 +31,7 @@ onMounted(() => {
 
         <ul v-else>
             <li v-for="country in countries" :key="country.id">
-                {{ country.data }}
+                {{ country.name }} - {{ country.capital }}
             </li>
         </ul>
     </div>

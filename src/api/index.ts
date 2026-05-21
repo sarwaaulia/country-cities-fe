@@ -50,6 +50,36 @@ const capitalApi = {
     citiesInAState() {
         return Api.post('/countries/state/cities')
     },
+
+    // ------------- specific country data --------------------
+    countries() {
+        return Api.get('/countries/info?returns=currency,flag,unicodeFlag,dialCode')
+    },
+
+    // ------------- location --------------------
+    countriesAndPosition() {
+        return Api.get('/countries/positions')
+    },
+
+    singleCountriesAndPosition() {
+        return Api.post('/countries/position')
+    },
+
+    // ------------- flags --------------------
+
+    countriesFlag() {
+        return Api.get('/countries/flag/images')
+    },
+
+    // ------------- states --------------------
+
+    countriesState() {
+        return Api.get('/countries/states')
+    },
+
+    singleCountriesState() {
+        return Api.post('/countries/states')
+    },
 }
 
 export default capitalApi;
