@@ -77,7 +77,7 @@ const capitalApi = {
         return Api.get('/countries/states')
     },
 
-    singleCountriesState() {
+    singleCountriesState    () {
         return Api.post('/countries/states')
     },
 }

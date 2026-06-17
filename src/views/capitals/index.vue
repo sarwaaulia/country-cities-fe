@@ -1,14 +1,21 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import capitalApi from '@/api';
 
 const loading = ref(true)
-const countries = ref([])
+
+interface capitalCountries {
+    id: number,
+    name: string,
+    capital: string
+}
+
+const capitals = ref<capitalCountries[]>([])
 
 const fetchCountries = async () => {
     try {
         const response = await capitalApi.getCountriesAndCapital()
-        countries.value = response.data.data
+        capitals.value = response.data.data
     } catch (error) {
         console.log(error)
     } finally {
@@ -30,8 +37,8 @@ onMounted(() => {
         </div>
 
         <ul v-else>
-            <li v-for="country in countries" :key="country.id">
-                {{ country.name }} - {{ country.capital }}
+            <li v-for="capital in capitals" :key="capital.id">
+                {{ capital.name }} - {{ capital.capital }}
             </li>
         </ul>
     </div>
